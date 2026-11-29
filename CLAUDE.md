@@ -7,6 +7,28 @@ DEAD AIR is a 4 to 8 player VR social-deduction horror game for Meta Quest. It's
 - What we're building next: `docs/MILESTONES.md`. Work on the first milestone that isn't done.
 - How it looks: `docs/STYLE.md`. How it sounds: `docs/AUDIO.md`.
 
+## Working with Brandon (read first)
+
+Brandon isn't a game developer. These rules come before everything else in this file.
+
+- **Only change what Brandon explicitly asks for.** If you notice other issues (from playtests, videos or reviews), list them at the end of your message and ask before changing anything.
+- **When he isn't sure what he wants,** give 2 or 3 simple options with a recommendation instead of guessing.
+- **One thing at a time.** Keep messages short and plain, with no jargon.
+- **Brandon owns the art.** He reviews and edits models in `unity/DeadAir/Assets/Art/` and the Blender sources in `art/blender/`. Leave them alone unless he asks. Claude writes all the code.
+- **He says when he's editing a scene.** Don't touch that scene until he says he's done.
+
+## Current direction (as of 2026-11-29)
+
+Some text in this file and in `docs/` still describes the older social-deduction plan. Where they differ, this section wins.
+
+- **Goal:** a viral but genuinely good VR horror game for Quest, for a Gorilla Tag-style audience with lots of kids. Real fear plus chase fun, depth, replayability and moments worth clipping.
+- **Main mode: fix-and-escape.** Plays like Flee the Facility, but every name, map, asset and look is our own. One monster against the survivors. Survivors fix broken TVs and tape decks (a noisy timing minigame). The monster carries caught players to "broadcast booths" and teammates rescue them. When every machine is fixed, the exits power up.
+- **Shelved mode: "Turn the Tables."** Find 3 tapes, bring them to the transmitter, then hunt the monster with the camcorder flash. Keep modes swappable so it can come back later.
+- **Map:** maze-like with 3D verticality (2 floors, stairs, drops, catwalks), real station rooms with a purpose, and vents. Not centered on one big room. Brandon OKs a floor plan before any rough test.
+- **Order:** map plus core loop test first, then a simple online playtest with friends (room code, e.g. Photon).
+- **Movement:** Gorilla Tag style. Eye height 0.65 m, and only the hands collide. Player model is a CRT head on a short torso, no legs.
+- **Art:** "Grounded 94" (realistic grime), Quest 2 friendly, VHS look on the camcorder only. Realistic and polished; free CC0 scanned assets are OK.
+
 ## Where things live
 
 | Path | What |
