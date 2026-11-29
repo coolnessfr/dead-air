@@ -21,7 +21,7 @@ Matches played:
 - (what happened, where, and a screenshot or video if you have one)
 
 ## Felt bad / boring
-(Vague is fine: "too easy", "nobody found the Host", "stage 2 dragged".)
+(Vague is fine: "too easy", "the monster was too fast", "fixing TVs dragged".)
 
 ## Did they want to play again? (yes / no / "one more")
 

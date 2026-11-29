@@ -15,7 +15,7 @@ Do this once. Claude Code runs on the PC, so it can drive Unity and Blender dire
 | Tool | Why | Notes |
 |---|---|---|
 | Unity Hub + **Unity 6 LTS** | Game engine | Add the **Android Build Support** module (with OpenJDK and SDK/NDK). |
-| **Blender 4.x** | Props, rooms, avatars, the Host | You already have it for thumbnails. |
+| **Blender 4.x** | Props, rooms, survivors, the monster | You already have it for thumbnails. |
 | Meta Quest Link (PC app) + Developer Mode on the headset | Play in the headset straight from the Editor | Turn on Developer Mode in the Meta Horizon phone app. |
 | Git + **Git LFS** | Big binary files (models, textures, audio) | Run `git lfs install` once. |
 | Claude Code (desktop app or CLI) | Builds the game | Open it in the repo folder. It reads `CLAUDE.md` automatically. |
@@ -57,7 +57,7 @@ Tell Claude: *"Spec milestone Mx. Ask me questions with the ask-user-question to
 Build it with cubes, capsules and placeholder sounds. No final art. Claude uses the Unity MCP to make scenes and objects and the Meta MCP for anything VR.
 
 ### 3. Debug hooks
-Every new feature gets a debug panel button (see M1) so it can be triggered instantly, for example "become Host", "spawn the take", "Signal Decay to 70" or "skip to Tower stage". This is the boss hotkey from the space-shooter video, made standard.
+Every new feature gets a debug panel button (see M1) so it can be triggered instantly, for example "become monster", "fix all TVs", "put me in a booth" or "power the exits". This is the boss hotkey from the space-shooter video, made standard.
 
 ### 4. Self-check
 Claude checks scenes from two or more angles for floating or clipping props, reads the Unity console for errors, and runs the Quest performance check (frame time in the Profiler, under 13.8 ms on Quest 2).
@@ -65,7 +65,7 @@ Claude checks scenes from two or more angles for floating or clipping props, rea
 ### 5. Critic pass
 Run the three reviewers in `.claude/agents/`:
 - `tough-critic`: bugs, gameplay feel, performance, comfort, code quality.
-- `scare-director`: is it actually scary? Pacing, silence, the one loud sting, no cheap jump-scare loops.
+- `scare-director`: is it actually scary? Chases, pacing, silence, rare loud stings, no cheap jump-scare loops.
 - `kid-check`: would a 10-year-old get it in one match? Is it safe (no voice recording, moderation, no pressure to buy)?
 
 Prompt: *"Run tough-critic, scare-director and kid-check on milestone Mx and fix everything they mark MUST."*
@@ -83,14 +83,14 @@ When the "done when" test passes, tick the milestone, commit, push, and post a s
 ## Part C. Asset pipeline
 
 ### Art (Blender to Unity)
-1. **Style first.** Before any final art (milestone M7), Claude builds **3 or 4 style mock-up rooms** in Unity (for example *PS1 Jitter*, *VHS Workplace* and *Grounded 94*) with a turntable of one crew avatar and the Host. Brandon picks one, and Claude writes it into `docs/STYLE.md` as the locked rulebook.
+1. **Style first.** Brandon picked *Grounded 94*. Before any final art (milestone M7), Claude rebuilds one room in that style, Brandon OKs it, and Claude writes it into `docs/STYLE.md` as the locked rulebook.
 2. **Model in Blender via MCP.** Claude creates low-poly props, rooms and avatars to the rulebook's polygon and texture budgets. Source files go in `art/blender/<category>/<name>.blend`.
 3. **Export.** FBX (or glTF) to `unity/DeadAir/Assets/Art/<category>/`, scale 1 unit = 1 m, +Y up, origin at the base of the object, applied transforms.
 4. **Import check in Unity.** Right scale next to a 1.8 m capsule, colliders added, static flags set for baked lighting, and LODs only if needed.
 5. Bought or free asset packs are fine for 90s office props. Write each one's license in `art/LICENSES.md`.
 
 ### Audio and voice
-See `docs/AUDIO.md`. In short: the voice-actor or AI-voice **pre-made lines** (Safety Broadcast presenter, 12 lure lines, announcer) are made once, auditioned on one listening page, and saved as files. Player voice is live only and never saved.
+See `docs/AUDIO.md`. In short: the voice-actor or AI-voice **pre-made lines** (tutorial narrator, announcer) are made once, auditioned on one listening page, and saved as files. Player voice is live only and never saved.
 
 ---
 
@@ -98,6 +98,6 @@ See `docs/AUDIO.md`. In short: the voice-actor or AI-voice **pre-made lines** (S
 
 - **Test builds:** sideload APKs to friends with Meta Quest Developer Hub. Later, use a private release channel on the Meta Horizon Store (Alpha or Beta) so testers get updates automatically.
 - **WebXR prototype** stays on GitHub Pages for quick "try this idea in your Quest browser" links. It is not the real game.
-- **Measure:** add simple analytics from the first public build (matches played, how long people stay, how often crew vs Host wins, where people quit). Change the game based on data and players, not guesses.
+- **Measure:** add simple analytics from the first public build (matches played, how long people stay, how often survivors vs the monster win, where people quit). Change the game based on data and players, not guesses.
 - **Don't polish what isn't fun yet.** If a playtest gate fails, fix that milestone before moving on.
-- **Retention ideas to schedule after MVP:** *Daily Broadcast* (the same Broadcast Rule for everyone each day), weekend *Cursed Broadcast* events, creator custom lobbies and tournaments, cosmetic packs.
+- **Retention ideas to schedule after MVP:** weekend *Cursed Broadcast* events with a twist on the rules, creator custom lobbies and tournaments, cosmetic packs.
